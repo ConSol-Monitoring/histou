@@ -26,6 +26,7 @@ return function (callback) {
     if (!_.isUndefined(ARGS.customCSSFile)) {
         $('head').append('<link rel="stylesheet" href="' + ARGS.customCSSFile + '" type="text/css" />');
     }
+
     cssLoaded = false;
     jQuery('body').on('DOMNodeInserted', 'DIV.drop-popover', function (e) {
         var cssUrl = url+'lightbox/css/light.css'
@@ -223,9 +224,18 @@ function clearUi(full) {
         );
     }
 
+    // avoid flickering on removal
+    if (!$('#hide-scripted-alert').length) {
+        $('head').append(
+            $('<style id="hide-scripted-alert">')
+                .text('[role="alert"][aria-label="Scripted dashboards are deprecated"] { display: none !important; }')
+        );
+    }
+
     var selectors = [
         '.show-on-hover',                         // removes elements that are only visible on hover
         'DIV:has(> SPAN:contains("Powered by"))', // removes useless label
+        'DIV[role="alert"]:has(SPAN:contains("Scripted dashboards are deprecated"))', // yeah, we know now...
     ];
     if(full) {
         selectors.push(
@@ -239,6 +249,11 @@ function clearUi(full) {
         waitForSelectorAndDeleteIt(selectors[index]);
     }
     function waitForSelectorAndDeleteIt(selector) {
+        // immediatly found, no delay
+        if($(selector).length) {
+            $(selector).remove();
+            return;
+        }
         var checkExistInterval = setInterval(
             function () {
                 if($(selector).length) {

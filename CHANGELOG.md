@@ -1,3 +1,7 @@
+## next
+### Change
+- hide scripted dashboard alert banner
+
 ## v0.6.2 - 16.03.2026
 ### Change
 - adjust default panel title
