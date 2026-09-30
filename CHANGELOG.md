@@ -1,4 +1,4 @@
-## next
+## v0.6.3 - 30.09.2026
 ### Change
 - hide scripted dashboard alert banner
 
