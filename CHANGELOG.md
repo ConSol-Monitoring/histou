@@ -1,3 +1,7 @@
+## v0.6.4 - 22.10.2026
+### Fixes
+- fix victoriametrics panels querying the default datasource (grafana 13)
+
 ## v0.6.3 - 30.09.2026
 ### Change
 - hide scripted dashboard alert banner

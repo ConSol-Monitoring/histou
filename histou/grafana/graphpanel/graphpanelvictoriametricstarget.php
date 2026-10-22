@@ -25,7 +25,7 @@ class GraphPanelVictoriametricsTarget extends \ArrayObject implements \JsonSeria
     public function jsonSerialize()
     {
         $r = array(
-            'datasource' => $this['datasource'],
+            'datasource' => array('type' => 'prometheus', 'uid' => $this['datasource']),
             'legendFormat' => $this['legendFormat'],
             'expr' => $this->getExpr()
         );
