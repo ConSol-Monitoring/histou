@@ -4,7 +4,7 @@ on:
   pull_request:
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
     - run: sudo apt-get -y update
     - run: sudo apt-get -y install phpunit php-codesniffer
